@@ -192,6 +192,9 @@ def contact():
         conn.commit()
         cursor.close()
         conn.close()
+    except mysql.connector.Error as e:
+        print("DB error:", e)
+        return "Could not save your message.", 500
     return "Your message has been sent successfully!"
 
 @app.route("/about")
