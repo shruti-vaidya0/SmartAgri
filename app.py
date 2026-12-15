@@ -7,7 +7,6 @@ import os, uuid, joblib
 import pandas as pd
 from werkzeug.utils import secure_filename
 from features import extract_features
-import mysql.connector
 import os
 from dotenv import load_dotenv
 
@@ -177,15 +176,10 @@ def contact():
     email = request.form['email']
     message = request.form['message']
 
-    query = """
-        INSERT INTO contact_messages (name, email, message)
-        VALUES (%s, %s, %s)
-    """
-
     conn = get_db()
     cursor = conn.cursor()
     cursor.execute(
-        "INSERT INTO contact_messages (name, email, message) VALUES (%s, %s, %s)",
+        "INSERT INTO contact_messages (name, email, message) VALUES (?, ?, ?)",
         (name, email, message))
     conn.commit()
     cursor.close()
