@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Guide</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='style.css')}}">
+</head>
+<body>
+<header>
+    <div class="navbar">
+        <div class="nav ">
+            <div class="agrilogo box">
+                SmartAgri
+            </div>
+            <form class="search" action="{{ url_for('search') }}" method="get">
+                <div class="searchlogo">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+                <input type="text" name="q" placeholder="Search fields,crops,reports..."required>
+            </form>
+
+            <a href="{{url_for('home')}}">Home</a>
+            <a href="{{url_for('guide')}}">Crop Guide</a>
+            <a href="{{url_for('disease')}}">Disease Detection</a>
+            <a href="{{url_for('weather')}}">Weather</a>
+            <a href="{{url_for('about')}}">About Us</a>
+        </div>
+    </div>
+</header>
+
+
+
+
+
+
+
+
+
+ <div class="guide-head" >
+     <div class="outer-guide">
+         <h1>Market Price</h1>
+         <p>Today's mandi rates near you, so you can choose the right place and time to sell.</p>
+     </div>
+</div>
+
+
+
+
+
+
+<form action="{{url_for('guide')}}"method="get">
+<div class="price-content">
+    <select name="state"id="state">
+        <option value=""disabled selected>Select state</option>
+        <option value="AP">Andhra Pradesh</option>
+        <option value="AR">Arunachal Pradesh</option>
+        <option value="AS">Assam</option>
+        <option value="BR">Bihar</option>
+        <option value="CT">Chhattisgarh</option>
+        <option value="GA">Goa</option>
+        <option value="GJ">Gujarat</option>
+        <option value="HR">Haryana</option>
+        <option value="HP">Himachal Pradesh</option>
+        <option value="JH">Jharkhand</option>
+        <option value="KA">Karnataka</option>
+        <option value="KL">Kerala</option>
+        <option value="MP">Madhya Pradesh</option>
+        <option value="MH">Maharashtra</option>
+        <option value="MN">Manipur</option>
+        <option value="ML">Meghalaya</option>
+        <option value="MZ">Mizoram</option>
+        <option value="NL">Nagaland</option>
+        <option value="OR">Odisha</option>
+        <option value="PB">Punjab</option>
+        <option value="RJ">Rajasthan</option>
+        <option value="SK">Sikkim</option>
+        <option value="TN">Tamil Nadu</option>
+        <option value="TG">Telangana</option>
+        <option value="TR">Tripura</option>
+        <option value="UP">Uttar Pradesh</option>
+        <option value="UT">Uttarakhand</option>
+        <option value="WB">West Bengal</option>
+    </select>
+    <select name="district"id="district">
+    <option value=""disabled selected>Select district</option>
+        <option value="mumbai">Mumbai City</option>
+        <option value="pune">Pune</option>
+        <option value="nagpur">Nagpur</option>
+    </select>
+    <select name="market"id="market">
+    <option value=""disabled selected>Select market</option>
+    </select>
+    <select name="crops"id="crops">
+    <option value=""disabled selected>All crops</option>
+          <optgroup label="Cereals & Millets">
+            <option value="Paddy (Rice)">Paddy (Rice)</option>
+            <option value="Wheat">Wheat</option>
+            <option value="Maize">Maize (Corn)</option>
+            <option value="Jowar (Sorghum)">Jowar (Sorghum)</option>
+            <option value="Bajra (Pearl Millet)">Bajra (Pearl Millet)</option>
+            <option value="Ragi (Finger Millet)">Ragi (Finger Millet)</option>
+            <option value="Barley">Barley</option>
+          </optgroup>
+
+          <optgroup label="Pulses">
+            <option value="Tur (Arhar / Pigeon Pea)">Tur (Arhar / Pigeon Pea)</option>
+            <option value="Chana (Gram / Chickpea)">Chana (Gram / Chickpea)</option>
+            <option value="Moong (Green Gram)">Moong (Green Gram)</option>
+            <option value="Urad (Black Gram)">Urad (Black Gram)</option>
+            <option value="Masoor (Lentil)">Masoor (Lentil)</option>
+            <option value="Matki (Moth Bean)">Matki (Moth Bean)</option>
+          </optgroup>
+
+          <optgroup label="Oilseeds">
+            <option value="Soybean">Soybean</option>
+            <option value="Groundnut">Groundnut (Peanut)</option>
+            <option value="Mustard">Mustard / Rapeseed</option>
+            <option value="Sunflower">Sunflower</option>
+            <option value="Sesame (Til)">Sesame (Til)</option>
+            <option value="Castor Seed">Castor Seed</option>
+            <option value="Safflower (Kardi)">Safflower (Kardi)</option>
+          </optgroup>
+
+          <optgroup label="Cash Crops">
+            <option value="Cotton">Cotton</option>
+            <option value="Sugarcane">Sugarcane</option>
+            <option value="Jute">Jute</option>
+            <option value="Tobacco">Tobacco</option>
+          </optgroup>
+
+          <optgroup label="Vegetables">
+            <option value="Onion">Onion</option>
+            <option value="Potato">Potato</option>
+            <option value="Tomato">Tomato</option>
+            <option value="Brinjal">Brinjal (Eggplant)</option>
+            <option value="Cabbage">Cabbage</option>
+            <option value="Cauliflower">Cauliflower</option>
+            <option value="Okra (Bhindi)">Okra (Bhindi)</option>
+            <option value="Green Chilli">Green Chilli</option>
+            <option value="Garlic">Garlic</option>
+          </optgroup>
+
+          <optgroup label="Fruits">
+            <option value="Mango">Mango</option>
+            <option value="Banana">Banana</option>
+            <option value="Grapes">Grapes</option>
+            <option value="Pomegranate">Pomegranate</option>
+            <option value="Orange">Orange</option>
+            <option value="Sweet Lime (Mosambi)">Sweet Lime (Mosambi)</option>
+            <option value="Papaya">Papaya</option>
+            <option value="Guava">Guava</option>
+            <option value="Apple">Apple</option>
+          </optgroup>
+
+          <optgroup label="Spices & Plantation">
+            <option value="Turmeric">Turmeric (Haldi)</option>
+            <option value="Ginger">Ginger</option>
+            <option value="Red Chilli">Red Chilli</option>
+            <option value="Coriander">Coriander</option>
+            <option value="Cumin (Jeera)">Cumin (Jeera)</option>
+            <option value="Black Pepper">Black Pepper</option>
+            <option value="Cardamom">Cardamom</option>
+            <option value="Tea">Tea</option>
+            <option value="Coffee">Coffee</option>
+            <option value="Arecanut">Arecanut</option>
+            <option value="Coconut">Coconut</option>
+          </optgroup>
+    </select>
+    <button type="submit" class="b1">Show prices</button>
+</div>
+</form>
+
+
+
+
+
+
+
+<div class="price-section1">
+    <div class="price-section2">
+        <div class="price1">
+           <p>Highest price today</p>
+            <h2>{% raw %}{{t.v}}{% endraw %}</h2>
+        </div>
+        <div class="price1">
+           <p>Lowest price today</p>
+            <h2>{% raw %}{{t.v}}{% endraw %}</h2>
+        </div>
+        <div class="price1">
+           <p>Nearest mandi</p>
+            <h2>{% raw %}{{t.v}}{% endraw %}</h2>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+<div class="price-block">
+    <p>All prices in ₹ per quintal</p>
+    <div class="price-table">
+        <table>
+            <thead>
+            <tr>
+                <th>Crop</th>
+                <th>Mark</th>
+                <th>Min price</th>
+                <th>Max price</th>
+                <th>Modal price</th>
+                <th>Change</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>Wheat</td>
+                <td>[ Market name ]</td>
+                <td>₹ ____</td>
+                <td>₹ ____</td>
+                <td>₹ ____</td>
+                <td>[ +0.0% ]</td>
+            </tr>
+            <tr>
+                <td>Rice</td>
+                <td>[ Market name ]</td>
+                <td>₹ ____</td>
+                <td>₹ ____</td>
+                <td>₹ ____</td>
+                <td>[ +0.0% ]</td>
+            </tr>
+            <tr>
+                <td>Cotton</td>
+                <td>[ Market name ]</td>
+                <td>₹ ____</td>
+                <td>₹ ____</td>
+                <td>₹ ____</td>
+                <td>[ +0.0% ]</td>
+            </tr>
+            <tr>
+                <td>Soybean</td>
+                <td>[ Market name ]</td>
+                <td>₹ ____</td>
+                <td>₹ ____</td>
+                <td>₹ ____</td>
+                <td>[ +0.0% ]</td>
+            </tr>
+             <tr>
+                <td>Tomato</td>
+                <td>[ Market name ]</td>
+                <td>₹ ____</td>
+                <td>₹ ____</td>
+                <td>₹ ____</td>
+                <td>[ +0.0% ]</td>
+            </tr>
+             <tr>
+                <td>Onion</td>
+                <td>[ Market name ]</td>
+                <td>₹ ____</td>
+                <td>₹ ____</td>
+                <td>₹ ____</td>
+                <td>[ +0.0% ]</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<footer>
+    <div class="foot">
+        <div class="foot1">
+            <ul class="foot-links">
+                <li><a href="{{url_for('about')}}">About SmartAgri</a></li>
+                <li><a href="{{url_for('about')}}">Contact Us</a></li>
+                <li><a href="{{url_for('about')}}">FAQs</a></li>
+                <li><a href="{{url_for('about')}}">Privacy Policy</a></li>
+                <li><a href="{{url_for('about')}}">Social Media</a></li>
+            </ul>
+        </div>
+        <div class="foot2">
+            <p>© 2026 SmartAgri All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

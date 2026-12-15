@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/html" xmlns="http://www.w3.org/1999/html">
+<head>
+    <meta charset="UTF-8">
+    <title>Disease</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='style.css')}}">
+</head>
+<body>
+<header>
+    <div class="navbar">
+        <div class="nav ">
+            <div class="agrilogo box">
+                SmartAgri
+            </div>
+            <form class="search" action="{{ url_for('search') }}" method="get">
+                <div class="searchlogo">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+                <input type="text" name="q" placeholder="Search fields,crops,reports..."required>
+            </form>
+
+            <a href="{{url_for('home')}}">Home</a>
+            <a href="{{url_for('guide')}}">Crop Guide</a>
+            <a href="{{url_for('disease')}}">Disease Detection</a>
+            <a href="{{url_for('weather')}}">Weather</a>
+            <a href="{{url_for('about')}}">About Us</a>
+        </div>
+    </div>
+</header>
+
+
+
+
+
+
+<div class="guide-head" >
+     <div class="outer-guide">
+         <h1>Crop Disease Detection</h1>
+         <p>Upload a clear photo of the affected leaf. You get the disease name, the cause and what to do about it.</p>
+     </div>
+</div>
+
+
+
+
+
+
+
+<div class="disease-section">
+    <div class="disease">
+        <form action="{{ url_for('disease') }}" method="POST" enctype="multipart/form-data">
+        <h3>1. Upload a leaf photo</h3>
+        <div class="disease-box">
+             <input type="file" name="leaf" id="leaf" accept="image/*">
+        </div>
+        <h3>2. Select the crop</h3>
+        <select id="options"name="options">
+            <option value="" disabled selected hidden>Select a crop</option>
+            <option value="Tomato">Tomato</option>
+            <option value="Potato">Potato</option>
+            <option value="Apple">Apple</option>
+        </select>
+        <div class="btn-row">
+        <button type="submit" class="b1">Detect Disease</button>
+        <input type="file" name="leaf_camera" id="camera" accept="image/*" capture="environment" hidden>
+        <button type="button" class="b2" onclick="document.getElementById('camera').click()">Take a photo</button>        </div>
+        </form>
+        <div class="disease-tips">
+            <h3>Tips for a good photo</h3>
+            <ul>
+                <li>Show one leaf, close up and in focus</li>
+                <li>Take it in daylight, without shadows</li>
+                <li>Keep the diseased spots in the middle</li>
+                <li>Avoid hands, soil or other leaves in the photo</li>
+            </ul>
+        </div>
+    </div>
+    <div class="disease">
+        <p>Result</p>
+        {% if error %}<p class="error">{{ error }}</p>{% endif %}
+        <div class="disease-box">
+            {% if result %}
+            <img src="{{ url_for('static', filename='uploads/' ~ result.image) }}">
+            {% endif %}
+        </div>
+        <p>Detected disease</p>
+        <h2>{{ result.disease }}</h2>
+        <p>Confidence : {{ result.confidence }}</p>
+        {% if result.warning %}<p class="error">{{ result.warning }}</p>{% endif %}
+        <h3>Cause</h3>
+        <p>{{ result.cause }}</p>
+        <h3>Symptoms</h3>
+        <p>{{ result.symptoms }}</p>
+        <h3>Treatment</h3>
+        <p>{{ result.treatment }}</p>
+        <h3>Prevention</h3>
+        <p>{{ result.prevention }}</p>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+<div class="guide-section1 dise">
+         <h1>Common crop diseases</h1>
+         <p>Read about a disease before it reaches your field.</p>
+    <div class="guide-content">
+    <div class="guide">
+            <div class="guide-img"style="background-image:url('static/late_blight.jpg')"></div>
+            <h2>Late blight</h2>
+            <p>Affects: Tomato, Potato</p>
+        <details>
+            <summary>Read more →</summary>
+            <p>Dark, water-soaked patches that spread fast in cool, wet weather. Remove infected leaves.</p>
+        </details>
+    </div>
+    <div class="guide">
+            <div class="guide-img"style="background-image:url('static/powdery_mildew.jpg')"></div>
+            <h2>Powdery mildew</h2>
+            <p>Affects: Grapes, Peas, Cucumber</p>
+            <details>
+                <summary>Read more →</summary>
+                <p>White powdery coating on leaves. Improve air flow and remove badly affected parts.</p>
+            </details>
+    </div>
+    <div class="guide">
+            <div class="guide-img"style="background-image:url('static/rust.jpg')"></div>
+            <h2>Rust</h2>
+            <p>Affects: Wheat, Apple, Beans</p>
+            <details>
+                <summary>Read more →</summary>
+                <p>Orange or brown spots. Grow resistant varieties and clear infected leaves.</p>
+            </details>
+        </div>
+    <div class="guide">
+            <div class="guide-img"style="background-image:url('static/bacterial_spot.jpg')"></div>
+            <h2>Bacterial leaf blight</h2>
+            <p>Affects: Tomato, Pepper, Peach</p>
+            <details>
+                <summary>Read more →</summary>
+                <p>Small dark spots, often with yellow edges. Use clean seed and avoid touching wet plants.</p>
+            </details>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+<footer>
+    <div class="foot">
+        <div class="foot1">
+            <ul class="foot-links">
+                <li><a href="{{url_for('about')}}">About SmartAgri</a></li>
+                <li><a href="{{url_for('about')}}">Contact Us</a></li>
+                <li><a href="{{url_for('about')}}">FAQs</a></li>
+                <li><a href="{{url_for('about')}}">Privacy Policy</a></li>
+                <li><a href="{{url_for('about')}}">Social Media</a></li>
+            </ul>
+        </div>
+        <div class="foot2">
+            <p>© 2026 SmartAgri All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

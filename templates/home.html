@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Home</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='style.css')}}">
+</head>
+<body>
+<header>
+    <div class="navbar">
+        <div class="nav ">
+            <div class="agrilogo box">
+                SmartAgri
+            </div>
+            <form class="search" action="{{ url_for('search') }}" method="get">
+                <div class="searchlogo">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+                <input type="text" name="q" placeholder="Search fields,crops,reports..."required>
+            </form>
+            <a href="{{url_for('home')}}">Home</a>
+            <a href="{{url_for('guide')}}">Crop Guide</a>
+            <a href="{{url_for('disease')}}">Disease Detection</a>
+            <a href="{{url_for('weather')}}">Weather</a>
+            <a href="{{url_for('about')}}">About Us</a>
+        </div>
+    </div>
+</header>
+
+
+
+ <div class="hero-section" >
+     <div class="outer ">
+         <h1>Smarter Farming Starts With Better Decisions.</h1>
+         <p>Get the right  information about crops,diseases,weather and more - all in one place.</p>
+         <div class="buttons ">
+         <a class="b1" href="{{ url_for('guide') }}">Get Started</a>
+         <a class="b2" href= "#features">Explore More</a>
+         </div>
+     </div>
+</div>
+
+
+
+<div class="shop-section" id="features">
+    <div class="box1 bunch">
+        <div class="content">
+            <h2>Seed Recommendation</h2>
+            <div class="box-img"style="background-image:url('static/reco.jpg')"></div>
+            <a href="{{url_for('guide')}}">Explore more</a>
+        </div>
+    </div>
+    <div class="box2 bunch">
+        <div class="content">
+            <h2>Crop Disease Diagnosis</h2>
+            <div class="box-img"style="background-image:url('static/d.jpeg')"></div>
+            <a href="{{url_for('disease')}}">Explore more</a>
+        </div>
+    </div>
+    <div class="box3 bunch">
+        <div class="content">
+            <h2>Farm Weather</h2>
+            <div class="box-img"style="background-image:url('static/r.jpg')"></div>
+            <a href="{{url_for('weather')}}">Explore more</a>
+        </div>
+    </div>
+    <div class="box4 bunch">
+        <div class="content">
+            <h2>Government Schemes</h2>
+            <div class="box-img"style="background-image:url('static/g.jpg')"></div>
+            <details>
+            <summary>Explore more</summary>
+            {% for s in schemes %}
+            <div class="card">
+              <h2>{{ s.name }}</h2>
+              <p><b>Benefit:</b> {{ s.benefit }}</p>
+              <p><b>Who can apply:</b> {{ s.who }}</p>
+              <a href="{{ s.link }}" target="_blank" rel="noopener">Official website</a>
+            </div>
+            {% endfor %}
+            </details>
+        </div>
+    </div>
+</div>
+
+
+
+
+<footer>
+    <div class="foot">
+        <div class="foot1">
+            <ul class="foot-links">
+                <li><a href="{{url_for('about')}}">About SmartAgri</a></li>
+                <li><a href="{{url_for('about')}}">Contact Us</a></li>
+                <li><a href="{{url_for('about')}}">FAQs</a></li>
+                <li><a href="{{url_for('about')}}">Privacy Policy</a></li>
+                <li><a href="{{url_for('about')}}">Social Media</a></li>
+            </ul>
+        </div>
+        <div class="foot2">
+            <p>© 2026 SmartAgri All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

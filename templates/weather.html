@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Weather</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='style.css')}}">
+</head>
+<body>
+<header>
+    <div class="navbar">
+        <div class="nav ">
+            <div class="agrilogo box">
+                SmartAgri
+            </div>
+            <form class="search" action="{{ url_for('search') }}" method="get">
+                <div class="searchlogo">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+                <input type="text" name="q" placeholder="Search fields,crops,reports..."required>
+            </form>
+
+            <a href="{{url_for('home')}}">Home</a>
+            <a href="{{url_for('guide')}}">Crop Guide</a>
+            <a href="{{url_for('disease')}}">Disease Detection</a>
+            <a href="{{url_for('weather')}}">Weather</a>
+            <a href="{{url_for('about')}}">About Us</a>
+        </div>
+    </div>
+</header>
+
+
+
+
+
+
+
+
+
+
+
+<div class="guide-head" >
+     <div class="outer-guide wea">
+         <div class="wea1">
+             <h1>Farm Weather</h1>
+             <p>Local forecast and alerts to plan sowing, irrigation and spraying.</p>
+         </div>
+         <div class="wea2">
+             <form action="weather" method="get">
+             <input type="text" name="city" placeholder="Village, city or PIN code">
+             <button class="b1" type="submit">Get Weather</button>
+             </form>
+         </div>
+     </div>
+</div>
+
+
+
+
+
+
+
+{%if data %}
+<div class="weather-section">
+    <div class="weather-area">
+        <div class="weather-sub1">
+            <div class="section1">
+                <div class="sub-section1">
+                    <h3>{{place}}</h3>
+                    <p>Today, {{ data.current.time }}</p>
+                </div>
+                <div class="sub-section2">
+                    <h1>{{ data.current.temperature_2m }}°C</h1>
+                    <p>{{ condition}}</p>
+                </div>
+            </div>
+            <div class="section2">
+                <div class="sub1">
+                    <p>Humidity</p>
+                    <h2>{{ data.current.relative_humidity_2m }}</h2>
+                </div>
+                <div class="sub1">
+                    <p>Wind</p>
+                    <h2> {{ data.current.wind_speed_10m }}km/h </h2>
+                </div>
+                <div class="sub1">
+                    <p>Rain chance</p>
+                    <h2>{{ data.daily.precipitation_probability_max[0] }}</h2>
+                </div>
+                <div class="sub1">
+                    <p>UV index</p>
+                    <h2>{{uv}}</h2>
+                </div>
+            </div>
+            <div class="section3">
+                <div class="sub3">
+                    <p>Soil moisture</p>
+                    <h2>{{soil}}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="weather-sub2">
+            <div class="sec">
+                <h3>Farm alerts</h3>
+                <p>Example alerts. Real ones come from the forecast.</p>
+            </div>
+            {%for alert in alerts%}
+            <div class="section">
+                <div class="section-content">
+                    <button class="b1">{{alert.type}}</button>
+                    <p>{{alert.text}}</p>
+                </div>
+                {% else %}
+                <div class="section-content">
+                    <p>No weather alerts. Conditions look normal for farm work.</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+<div class="weather-section1">
+    <h2>7-day forecast</h2>
+    <div class="weather-field">
+        {% for day in days %}
+        <div class="weather-box">
+            <h3>{{ day.name }}</h3>
+            <div class="weather-img"style="background-image:url('static/reco.jpg')">
+            </div>
+            <h3>{{ day.max }}° / {{ day.min }}°</h3>
+            <p>Rain {{ day.rain }}%</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+
+
+
+
+
+
+
+
+
+
+<div class="weather-section2">
+    <h2>What this means for your farm</h2>
+    <div class="weather-content">
+        <div class="weather">
+            <h2>Best days to sow</h2>
+            <p>[ Based on rain and soil moisture in the forecast ]</p>
+        </div>
+        <div class="weather">
+            <h2>When to irrigate</h2>
+            <p>[ Based on temperature and expected rain ]</p>
+        </div>
+        <div class="weather">
+            <h2>Safe days to spray</h2>
+            <p>[ Based on wind speed and rain chance ]</p>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+<footer>
+    <div class="foot">
+        <div class="foot1">
+            <ul class="foot-links">
+                <li><a href="{{url_for('about')}}">About SmartAgri</a></li>
+                <li><a href="{{url_for('about')}}">Contact Us</a></li>
+                <li><a href="{{url_for('about')}}">FAQs</a></li>
+                <li><a href="{{url_for('about')}}">Privacy Policy</a></li>
+                <li><a href="{{url_for('about')}}">Social Media</a></li>
+            </ul>
+        </div>
+        <div class="foot2">
+            <p>© 2026 SmartAgri All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

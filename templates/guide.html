@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>guide</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='style.css')}}">
+</head>
+<body>
+<header>
+    <div class="navbar">
+        <div class="nav ">
+            <div class="agrilogo box">
+                SmartAgri
+            </div>
+            <form class="search" action="{{ url_for('search') }}" method="get">
+                <div class="searchlogo">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+                <input type="text" name="q" placeholder="Search fields,crops,reports..."required>
+            </form>
+
+            <a href="{{url_for('home')}}">Home</a>
+            <a href="{{url_for('guide')}}">Crop Guide</a>
+            <a href="{{url_for('disease')}}">Disease Detection</a>
+            <a href="{{url_for('weather')}}">Weather</a>
+            <a href="{{url_for('about')}}">About Us</a>
+        </div>
+    </div>
+</header>
+
+
+
+
+
+
+ <div class="guide-head" >
+     <div class="outer-guide">
+         <h1>Crop Guide</h1>
+         <p>Pick a crop to see when to sow, which soil and water it needs, and how to protect and harvest it.</p>
+     </div>
+</div>
+
+
+
+
+
+
+
+<div class="guide-section1">
+    <input type="radio" name="season" id="f-all" checked>
+    <input type="radio" name="season" id="f-kharif">
+    <input type="radio" name="season" id="f-rabi">
+    <input type="radio" name="season" id="f-zaid">
+
+    <div class="guide-buttons">
+        <label for="f-all" class="b1">All Seasons</label>
+        <label for="f-kharif" class="b2">Kharif</label>
+        <label for="f-rabi" class="b2">Rabi</label>
+        <label for="f-zaid" class="b2">Zaid</label>
+    </div>
+    <div class="guide-content">
+    <div class="guide rabi">
+        <div class="guide-img"style="background-image:url('{{url_for('static',filename='images/Wheat.jpg')}}')"></div>
+            <h2>Wheat</h2>
+            <p>Season: Rabi</p>
+            <p>Soil: Loamy</p>
+            <details>
+                <summary>View full guide →</summary>
+                <p><b>Sowing:</b> November</p>
+                <p><b>Duration:</b> 110–130 days</p>
+                <p><b>Water:</b> 4–6 irrigations; don't miss the root and flowering stages</p>
+                <p><b>Fertiliser:</b> NPK based on a soil test</p>
+                <p><b>Diseases:</b> Rust, loose smut</p>
+                <p><b>Harvest:</b> When grains turn hard and straw is golden</p>
+            </details>
+    </div>
+    <div class="guide kharif">
+        <div class="guide-img"style="background-image:url('{{url_for('static',filename='images/Rice.jpg')}}')"></div>
+            <h2>Rice</h2>
+            <p>Season: Kharif</p>
+            <p>Soil: Clayey</p>
+            <details>
+                <summary>View full guide →</summary>
+                <p><b>Sowing:</b> June–July</p>
+                <p><b>Duration:</b> 100–150 days</p>
+                <p><b>Water:</b> Keep field moist or shallow flooded</p>
+                <p><b>Fertiliser:</b> NPK based on a soil test</p>
+                <p><b>Diseases:</b> Blast, bacterial blight</p>
+                <p><b>Harvest:</b> Most grains turn golden</p>
+            </details>
+        </div>
+    <div class="guide kharif">
+        <div class="guide-img"style="background-image:url('{{url_for('static',filename='images/Cotton.jpg')}}')"></div>
+            <h2>Cotton</h2>
+            <p>Season: Kharif</p>
+            <p>Soil: Black soil</p>
+            <details>
+                <summary>View full guide →</summary>
+                <p><b>Sowing:</b> June</p>
+                <p><b>Duration:</b> 150–180 days</p>
+                <p><b>Water:</b> Critical at flowering and boll formation</p>
+                <p><b>Fertiliser:</b> NPK based on a soil test</p>
+                <p><b>Diseases:</b> Leaf curl, bacterial blight</p>
+                <p><b>Harvest:</b> Bolls open fully</p>
+            </details>
+        </div>
+    <div class="guide kharif">
+        <div class="guide-img"style="background-image:url('{{url_for('static',filename='images/Soybean.jpg')}}')"></div>
+
+            <h2>Soybean</h2>
+            <p>Season: Kharif</p>
+            <p>Soil: Well-drained loam</p>
+            <details>
+                <summary>View full guide →</summary>
+                <p><b>Sowing:</b> June–July</p>
+                <p><b>Duration:</b> 90–110 days</p>
+                <p><b>Water:</b> Critical at pod filling; drain excess</p>
+                <p><b>Fertiliser:</b> NPK based on a soil test</p>
+                <p><b>Diseases:</b> Rust, yellow mosaic</p>
+                <p><b>Harvest:</b> Leaves fall, pods turn brown</p>
+            </details>
+        </div>
+    <div class="guide kharif rabi zaid">
+        <div class="guide-img"style="background-image:url('{{url_for('static',filename='images/Tomato.jpg')}}')"></div>
+            <h2>Tomato</h2>
+            <p>Season: All year</p>
+            <p>Soil: Loamy</p>
+            <details>
+                <summary>View full guide →</summary>
+                <p><b>Sowing:</b> June–July, Oct–Nov</p>
+                <p><b>Duration:</b> 110–140 days</p>
+                <p><b>Water:</b> Regular, light; drip is best</p>
+                <p><b>Fertiliser:</b> NPK based on a soil test</p>
+                <p><b>Diseases:</b> Early blight, late blight</p>
+                <p><b>Harvest:</b> Fruit starts turning red</p>
+            </details>
+        </div>
+    <div class="guide kharif">
+        <div class="guide-img"style="background-image:url('{{url_for('static',filename='images/Maize.jpg')}}')"></div>
+
+            <h2>Maize</h2>
+            <p>Season: Kharif</p>
+            <p>Soil: Loamy</p>
+            <details>
+                <summary>View full guide →</summary>
+                <p><b>Sowing:</b> June–July</p>
+                <p><b>Duration:</b> 90–120 days</p>
+                <p><b>Water:</b> Critical at tasselling and silking</p>
+                <p><b>Fertiliser:</b> NPK based on a soil test</p>
+                <p><b>Diseases:</b> Leaf blight, downy mildew</p>
+                <p><b>Harvest:</b> Husks turn dry</p>
+            </details>
+        </div>
+    <div class="guide kharif rabi zaid">
+        <div class="guide-img"style="background-image:url('{{url_for('static',filename='images/Sugarcane.jpg')}}')"></div>
+            <h2>Sugarcane</h2>
+            <p>Season: Annual</p>
+            <p>Soil: Deep loam</p>
+            <details>
+                <summary>View full guide →</summary>
+                <p><b>Sowing:</b> Jan–Feb, or July–Nov</p>
+                <p><b>Duration:</b> 12–18 months</p>
+                <p><b>Water:</b> Frequent; drip saves water</p>
+                <p><b>Fertiliser:</b> NPK based on a soil test</p>
+                <p><b>Diseases:</b> Red rot, smut</p>
+                <p><b>Harvest:</b> Canes mature and sweet</p>
+            </details>
+        </div>
+    <div class="guide rabi">
+        <div class="guide-img"style="background-image:url('{{url_for('static',filename='images/Onion.jpg')}}')"></div>
+
+            <h2>Onion</h2>
+            <p>Season: Rabi</p>
+            <p>Soil: Sandy loam</p>
+            <details>
+                <summary>View full guide →</summary>
+                <p><b>Sowing:</b> Oct–Nov nursery</p>
+                <p><b>Duration:</b> 120–150 days after transplanting</p>
+                <p><b>Water:</b> Light; stop before harvest</p>
+                <p><b>Fertiliser:</b> NPK based on a soil test</p>
+                <p><b>Diseases:</b> Purple blotch</p>
+                <p><b>Harvest:</b> Tops fall over</p>
+            </details>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+<div class="guide-section2">
+    <h2>Inside every crop guide</h2>
+    <p>Each crop opens a page with these eight blocks.</p>
+    <div class="guide-in">
+    <div class="guide1">
+        <div class="guide-content">
+            <h2>Sowing time</h2>
+            <p>Best months for your region.</p>
+        </div>
+    </div>
+    <div class="guide1 ">
+        <div class="guide-content">
+            <h2>Soil and climate</h2>
+            <p>Soil type, pH and temperature range.</p>
+        </div>
+    </div>
+    <div class="guide1 ">
+        <div class="guide-content">
+            <h2>Seed rate and spacing</h2>
+            <p>Quantity per acre and row gap.</p>
+        </div>
+    </div>
+    <div class="guide1 ">
+        <div class="guide-content">
+            <h2>Fertilizer plan</h2>
+            <p>What to add and when.</p>
+        </div>
+    </div>
+    <div class="guide1 ">
+        <div class="guide-content">
+            <h2>Irrigation</h2>
+            <p>How often and how much water.</p>
+        </div>
+    </div>
+    <div class="guide1 ">
+        <div class="guide-content">
+            <h2>Pests and diseases</h2>
+            <p>Common problems, with a link to Disease Detection.</p>
+        </div>
+    </div>
+    <div class="guide1 ">
+        <div class="guide-content">
+            <h2>Harvest and yield</h2>
+            <p>When to harvest and the expected yield.</p>
+        </div>
+    </div>
+    <div class="guide1 ">
+        <div class="guide-content">
+            <h2>Market tips</h2>
+            <p>Best time to sell, with a link to Market Price.</p>
+        </div>
+    </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+<footer>
+    <div class="foot">
+        <div class="foot1">
+            <ul class="foot-links">
+                <li><a href="{{url_for('about')}}">About SmartAgri</a></li>
+                <li><a href="{{url_for('about')}}">Contact Us</a></li>
+                <li><a href="{{url_for('about')}}">FAQs</a></li>
+                <li><a href="{{url_for('about')}}">Privacy Policy</a></li>
+                <li><a href="{{url_for('about')}}">Social Media</a></li>
+            </ul>
+        </div>
+        <div class="foot2">
+            <p>© 2026 SmartAgri All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+</body>
+</html>
