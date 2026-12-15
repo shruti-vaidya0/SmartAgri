@@ -1,4 +1,3 @@
-import sqlite3
 from datetime import datetime
 from flask import Flask, render_template, request, url_for, redirect
 
@@ -7,6 +6,7 @@ import os, uuid, joblib
 import pandas as pd
 from werkzeug.utils import secure_filename
 from features import extract_features
+import mysql.connector
 import os
 from dotenv import load_dotenv
 
@@ -158,32 +158,40 @@ def disease():
     return render_template("disease.html", result=result, error=None)
 
 def get_db():
-    conn = sqlite3.connect("smartagri.db")
-    conn.execute("""
-            CREATE TABLE IF NOT EXISTS contact_messages (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                name TEXT,
-                email TEXT,
-                message TEXT,
-                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-            )
-        """)
-    return conn
+    return mysql.connector.connect(
+        host=os.getenv("DB_HOST"),
+        user=os.getenv("DB_USER"),
+        password=os.getenv("DB_PASSWORD", ""),
+        database=os.getenv("DB_NAME"),
+        port=int(os.getenv("DB_PORT", 3306)),
+        ssl_ca="ca.pem",
+        connection_timeout=10,
+        use_pure=True,
+    )
 
 @app.route('/contact', methods=['POST'])
 def contact():
     name = request.form['name']
     email = request.form['email']
     message = request.form['message']
-
-    conn = get_db()
-    cursor = conn.cursor()
-    cursor.execute(
-        "INSERT INTO contact_messages (name, email, message) VALUES (?, ?, ?)",
+    try:
+        conn = get_db()
+        cursor = conn.cursor()
+        cursor.execute("""
+                CREATE TABLE IF NOT EXISTS contact_messages (
+                    id INT AUTO_INCREMENT PRIMARY KEY,
+                    name VARCHAR(100),
+                    email VARCHAR(150),
+                    message TEXT,
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                )
+            """)
+        cursor.execute(
+        "INSERT INTO contact_messages (name, email, message) VALUES (%s, %s, %s)",
         (name, email, message))
-    conn.commit()
-    cursor.close()
-    conn.close()
+        conn.commit()
+        cursor.close()
+        conn.close()
     return "Your message has been sent successfully!"
 
 @app.route("/about")
