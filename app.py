@@ -161,15 +161,14 @@ def disease():
     }
     return render_template("disease.html", result=result, error=None)
 
-conn = mysql.connector.connect(
-    host=os.getenv("DB_HOST", "localhost"),
-    user=os.getenv("DB_USER", "root"),
-    password=os.getenv("DB_PASSWORD", ""),
-    database=os.getenv("DB_NAME", "yourdb"),
-    port=int(os.getenv("DB_PORT", 3306))
+def get_db():
+    return mysql.connector.connect(
+        host=os.getenv("DB_HOST", "localhost"),
+        user=os.getenv("DB_USER", "root"),
+        password=os.getenv("DB_PASSWORD", ""),
+        database=os.getenv("DB_NAME", "yourdb"),
+        port=int(os.getenv("DB_PORT", 3306))
 )
-cursor = db.cursor()
-print("MySQL connected successfully!")
 
 @app.route('/contact', methods=['POST'])
 def contact():
@@ -182,11 +181,15 @@ def contact():
         VALUES (%s, %s, %s)
     """
 
-    cursor.execute(query, (name, email, message))
-    db.commit()
-
+    conn = get_db()
+    cursor = conn.cursor()
+    cursor.execute(
+        "INSERT INTO contact_messages (name, email, message) VALUES (%s, %s, %s)",
+        (name, email, message))
+    conn.commit()
+    cursor.close()
+    conn.close()
     return "Your message has been sent successfully!"
-
 
 @app.route("/about")
 def about():
