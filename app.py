@@ -161,15 +161,12 @@ def disease():
     }
     return render_template("disease.html", result=result, error=None)
 
-
-db = mysql.connector.connect(
-    host=os.getenv("DB_HOST"),
-    port=3306,
-    user=os.getenv("DB_USER"),
-    password=os.getenv("DB_PASSWORD"),
-    database=os.getenv("DB_NAME"),
-    connection_timeout=5,
-    use_pure=True
+conn = mysql.connector.connect(
+    host=os.getenv("DB_HOST", "localhost"),
+    user=os.getenv("DB_USER", "root"),
+    password=os.getenv("DB_PASSWORD", ""),
+    database=os.getenv("DB_NAME", "yourdb"),
+    port=int(os.getenv("DB_PORT", 3306))
 )
 cursor = db.cursor()
 print("MySQL connected successfully!")
