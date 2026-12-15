@@ -92,10 +92,6 @@ def search():
     return redirect(url_for("home"))
 
 
-@app.route("/schemes")
-def schemes():
-    return render_template("schemes.html", schemes=SCHEMES)
-
 
 @app.route("/")
 def home():
