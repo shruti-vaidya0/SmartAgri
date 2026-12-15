@@ -1,3 +1,4 @@
+import sqlite3
 from datetime import datetime
 from flask import Flask, render_template, request, url_for, redirect
 
@@ -158,15 +159,17 @@ def disease():
     return render_template("disease.html", result=result, error=None)
 
 def get_db():
-    return mysql.connector.connect(
-        host=os.getenv("DB_HOST", "localhost"),
-        user=os.getenv("DB_USER", "root"),
-        password=os.getenv("DB_PASSWORD", ""),
-        database=os.getenv("DB_NAME", "smartagri_db"),
-        port=int(os.getenv("DB_PORT", 3306)),
-        ssl_disabled=True,
-        connection_timeout=10,
-    )
+    conn = sqlite3.connect("smartagri.db")
+    conn.execute("""
+            CREATE TABLE IF NOT EXISTS contact_messages (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                name TEXT,
+                email TEXT,
+                message TEXT,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            )
+        """)
+    return conn
 
 @app.route('/contact', methods=['POST'])
 def contact():
