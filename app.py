@@ -236,11 +236,10 @@ def weather():
                 "forecast_days": 7,
             },timeout=10).json()
     print(data)
-    d = data["daily"]
     if "daily" not in data:
         print("Open-Meteo error:", data)
         return render_template("weather.html", data=None, error="Weather service is busy. Please try again.")
-
+    d = data["daily"]
     # 7-day list
     days = []
     for i in range(len(d["time"])):
