@@ -2,7 +2,7 @@ from datetime import datetime
 from flask import Flask, render_template, request, url_for, redirect
 
 import requests
-import os, uuid, joblib
+import uuid, joblib
 import pandas as pd
 from werkzeug.utils import secure_filename
 from features import extract_features
@@ -219,7 +219,7 @@ def weather():
     print(city)
     if not city:  # first visit: nothing typed yet
         return render_template("weather.html", data=None, error=None)
-    geo=requests.get("https://geocoding-api.open-meteo.com/v1/search",params={"name":city,"count":1}).json()
+    geo=requests.get("https://geocoding-api.open-meteo.com/v1/search",params={"name":city,"count":1},timeout=10).json()
     if "results" not in geo:
         return render_template("weather.html", data=None, error="City not found")
     print(geo)
@@ -233,9 +233,12 @@ def weather():
                 "hourly": "soil_moisture_0_to_1cm,uv_index",
                 "timezone": "auto",
                 "forecast_days": 7,
-            },).json()
+            },timeout=10).json()
     print(data)
     d = data["daily"]
+    if "daily" not in data:
+        print("Open-Meteo error:", data)
+        return render_template("weather.html", data=None, error="Weather service is busy. Please try again.")
 
     # 7-day list
     days = []
