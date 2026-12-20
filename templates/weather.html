@@ -57,6 +57,9 @@
 
 
 
+{% if error %}
+<p style="text-align:center; padding:20px; color:#b00020;">{{ error }}</p>
+{% endif %}
 
 
 {%if data %}
@@ -111,11 +114,13 @@
                 </div>
             </div>
                 {% else %}
+            <div class="section">
                 <div class="section-content">
                     <p>No weather alerts. Conditions look normal for farm work.</p>
                 </div>
             </div>
             {% endfor %}
+        </div>
     </div>
 </div>
 
