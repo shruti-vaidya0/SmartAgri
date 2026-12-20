@@ -164,6 +164,7 @@ def get_db():
         password=os.getenv("DB_PASSWORD", ""),
         database=os.getenv("DB_NAME"),
         port=int(os.getenv("DB_PORT", 3306)),
+        ssl_ca=os.path.join(os.path.dirname(__file__), "ca.pem"),
         connection_timeout=10,
         use_pure=True,
     )
